@@ -1,0 +1,35 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home | My Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero" style="margin-top: 0;">
+    <img class="hero-photo"
+         src="{% static 'portfolio/images/profile.jpg' %}"
+         alt="Photo of {{ name }}">
+    <div class="hero-text">
+        <h1>Hi, I'm <span>{{ name }}</span></h1>
+        <p>{{ intro }}</p>
+        <a href="{% url 'portfolio:project_list' %}" class="btn btn-primary">View My Projects</a>
+    </div>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <div class="skills">
+        {% for skill in skills %}
+            <span class="skill-tag">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-list">
+        <span>Email: <a href="shuvo@gmail.com">shuvo@gmail.com</a></span>
+        <span>GitHub: <a href="https://github.com/shuvo" target="_blank" rel="noopener">github.com/shuvo</a></span>
+        <span>LinkedIn: <a href="https://linkedin.com/in/shuvo" target="_blank" rel="noopener">linkedin.com/in/shuvo</a></span>
+    </div>
+</section>
+{% endblock %}

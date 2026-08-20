@@ -1,0 +1,22 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}About | My Portfolio{% endblock %}
+
+{% block content %}
+<h1>About Me</h1>
+<p style="margin-top:1rem; color: var(--text-muted); max-width: 65ch;">
+    I'm a developer learning Django and web development from the ground up.
+    I enjoy understanding how things work under the hood, not just getting
+    code to run. This portfolio itself is a Django project built to
+    practice the core Model &rarr; View &rarr; URL &rarr; Template flow.
+</p>
+
+<section>
+    <h2>Background</h2>
+    <p style="color: var(--text-muted); max-width: 65ch;">
+        Alongside coursework, I work on payroll-related systems and reporting,
+        which is where a lot of my SQL and backend problem-solving experience
+        comes from.
+    </p>
+</section>
+{% endblock %}

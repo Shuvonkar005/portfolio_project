@@ -1,0 +1,30 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | My Portfolio{% endblock %}
+
+{% block content %}
+<a href="{% url 'portfolio:project_list' %}" class="back-link">&larr; Back to Projects</a>
+
+{% if project.image %}
+    <img class="detail-image" src="{{ project.image.url }}" alt="{{ project.title }}">
+{% endif %}
+
+<div class="detail-header">
+    <h1>{{ project.title }}</h1>
+    <a href="{{ project.github_link }}" target="_blank" rel="noopener" class="btn btn-primary">
+        View on GitHub
+    </a>
+</div>
+
+<p>{{ project.description }}</p>
+
+<section>
+    <h2>Technology Used</h2>
+    <div class="tech-list">
+        {% for tech in project.technology_list %}
+            <span class="tech-pill">{{ tech }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Projects | My Portfolio{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:1.5rem;">My Projects</h2>
+
+{% if projects %}
+    <div class="project-grid">
+        {% for project in projects %}
+            <a href="{% url 'portfolio:project_detail' project.pk %}" class="card">
+                {% if project.image %}
+                    <img class="card-image" src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% else %}
+                    <img class="card-image" src="{% static 'portfolio/images/placeholder.png' %}" alt="{{ project.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:20 }}</p>
+                    <div class="tech-list">
+                        {% for tech in project.technology_list %}
+                            <span class="tech-pill">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        No projects yet. Add some from the <a href="/admin/" style="color: var(--accent);">Django Admin</a>.
+    </div>
+{% endif %}
+{% endblock %}
